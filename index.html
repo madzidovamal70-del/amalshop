@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>AMAL SHOP — Telegram Stars & Premium</title>
+<meta name="description" content="AMAL SHOP — Telegram Stars и Telegram Premium. Заказы, акции и поддержка.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8faff;color:#20243a;font-family:Arial,sans-serif}
+header{background:white;padding:18px;text-align:center;box-shadow:0 2px 12px #0001}
+.logo{font-size:30px;font-weight:900;color:#7055d9}
+header p{color:#777;margin:5px}
+.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#eeeaff,#fff)}
+.hero h1{font-size:32px;margin:5px}
+.hero p{color:#666}
+.tree{font-size:65px;margin:12px}
+button{border:0;border-radius:12px;padding:13px 18px;background:#7055d9;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+button:active{transform:scale(.97)}
+.container{max-width:650px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:18px;margin:15px 0;box-shadow:0 4px 18px #0000000b}
+.card h2{margin-top:0}
+select,input{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:10px;background:white;font-size:16px}
+.price{font-size:22px;font-weight:bold;color:#7055d9}
+.full{width:100%}
+.result{background:#f0edff;padding:15px;border-radius:12px;margin:12px 0}
+footer{text-align:center;padding:25px;color:#777;background:white}
+.snow{position:fixed;top:-20px;color:#9bb8e9;animation:fall linear infinite;pointer-events:none;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🎄 AMAL SHOP</div>
+ <p>Telegram Stars • Telegram Premium</p>
+</header>
+
+<section class="hero">
+ <div class="tree" id="tree">🎄</div>
+ <h1>Добро пожаловать!</h1>
+ <p>Подарки, Stars и Premium для Telegram</p>
+ <button onclick="document.getElementById('stars').scrollIntoView({behavior:'smooth'})">Перейти в магазин</button>
+ <p><button onclick="toggleTree()">✨ Включить / выключить огни ёлки</button></p>
+</section>
+
+<main class="container">
+
+<section class="card" id="stars">
+ <h2>⭐ Telegram Stars</h2>
+ <label>Количество Stars</label>
+ <select id="starsCount" onchange="calculate()">
+  <option value="50">50 Stars — 11 500 сум</option>
+  <option value="100">100 Stars — 23 000 сум</option>
+  <option value="150">150 Stars — 34 500 сум</option>
+  <option value="200">200 Stars — 46 000 сум</option>
+  <option value="300">300 Stars — 69 000 сум</option>
+  <option value="400">400 Stars — 92 000 сум</option>
+  <option value="500">500 Stars — 115 000 сум</option>
+  <option value="1000">1000 Stars — 230 000 сум</option>
+  <option value="2500">2500 Stars — 575 000 сум</option>
+ </select>
+ <div class="price" id="starsPrice">11 500 сум</div>
+ <button class="full" onclick="order('Telegram Stars')">Заказать Stars</button>
+</section>
+
+<section class="card">
+ <h2>💎 Telegram Premium</h2>
+ <label>Подписка</label>
+ <select id="premium" onchange="calculatePremium()">
+  <option value="60000">1 месяц — 60 000 сум</option>
+  <option value="160000">3 месяца — 160 000 сум</option>
+  <option value="260000">6 месяцев — 260 000 сум</option>
+  <option value="460000">12 месяцев — 460 000 сум</option>
+ </select>
+ <div class="price" id="premiumPrice">60 000 сум</div>
+ <button class="full" onclick="order('Telegram Premium')">Заказать Premium</button>
+</section>
+
+<section class="card">
+ <h2>🛒 Оформление заказа</h2>
+ <label>Промокод</label>
+ <input id="promo" placeholder="Введите промокод">
+ <button class="full" onclick="applyPromo()">Применить промокод</button>
+ <div class="result">
+  <p>Стоимость: <b id="total">11 500 сум</b></p>
+  <p>Скидка: <b id="discount">0 сум</b></p>
+  <p>Итого: <b id="final">11 500 сум</b></p>
+ </div>
+ <button class="full" onclick="order('Выбранный товар')">Перейти к заказу в Telegram</button>
+ <p style="font-size:12px;color:#777">Оплата и подтверждение заказа согласовываются с продавцом в Telegram. Сайт пока не принимает платежи автоматически.</p>
+</section>
+
+<section class="card">
+ <h2>📱 Наши социальные сети</h2>
+ <p>Telegram: <a href="https://t.me/amal_vip_7777">AMAL SHOP</a></p>
+ <p>Отзывы: <a href="https://t.me/AmalShopOtzyv">Отзывы покупателей</a></p>
+</section>
+
+</main>
+
+<footer>
+ <b>AMAL SHOP 2026/27</b>
+ <p>Спасибо, что выбираете нас! 🤍</p>
+</footer>
+
+<script>
+let currentPrice=11500;
+let currentDiscount=0;
+
+function money(n){return n.toLocaleString('ru-RU')+' сум'}
+
+function calculate(){
+ const n=Number(document.getElementById('starsCount').value);
+ currentPrice=n*230;
+ document.getElementById('starsPrice').textContent=money(currentPrice);
+ updateTotal();
+}
+function calculatePremium(){
+ currentPrice=Number(document.getElementById('premium').value);
+ document.getElementById('premiumPrice').textContent=money(currentPrice);
+ updateTotal();
+}
+function applyPromo(){
+ const code=document.getElementById('promo').value.trim().toUpperCase();
+ currentDiscount=code==='САЙТНГ2027'?5000:0;
+ alert(currentDiscount?'Промокод применён!':'Промокод не найден');
+ updateTotal();
+}
+function updateTotal(){
+ document.getElementById('total').textContent=money(currentPrice);
+ document.getElementById('discount').textContent=money(currentDiscount);
+ document.getElementById('final').textContent=money(Math.max(0,currentPrice-currentDiscount));
+}
+function order(product){
+ const message='Здравствуйте! Хочу заказать в AMAL SHOP: '+product+
+ '. Стоимость: '+money(Math.max(0,currentPrice-currentDiscount));
+ window.open('https://t.me/amal_vip_7777?text='+encodeURIComponent(message),'_blank');
+}
+function toggleTree(){
+ const t=document.getElementById('tree');
+ t.textContent=t.textContent==='🎄'?'🎄✨💛✨':'🎄';
+}
+for(let i=0;i<18;i++){
+ const s=document.createElement('div');
+ s.className='snow';
+ s.textContent='❄';
+ s.style.left=Math.random()*100+'%';
+ s.style.animationDuration=(5+Math.random()*8)+'s';
+ s.style.animationDelay=(-Math.random()*10)+'s';
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
